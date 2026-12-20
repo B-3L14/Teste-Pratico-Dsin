@@ -1,7 +1,7 @@
+using Teste_Pratico.Application.DTOs.BusinessHours;
+using Teste_Pratico.Application.Interfaces.IServices;
 using Teste_Pratico.Domain.Entities;
 using Teste_Pratico.Domain.IRepositories;
-using Teste_Pratico.DTOs.BusinessHours;
-using Teste_Pratico.Interfaces.IServices;
 
 namespace Teste_Pratico.Application.Services;
 

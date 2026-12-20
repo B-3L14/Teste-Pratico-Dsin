@@ -6,9 +6,14 @@
   --primary: #9D4463;
   --primary-hover: #7F344F;
   --accent-soft: #F3E3E8;
+  --accent-soft-hover: #EBD3DC;
   --accent-gold: #C89B6E;
   --text-main: #2C2226;
   --text-muted: #6E5E64;
+  --card-selected-bg: #FFF9FB;
+  --danger-border: #FECACA;
+  --btn-success-bg: #166534;
+  --btn-success-hover: #14532D;
 
   /* Cores Semânticas para Status */
   --status-pending-bg: #FEF3C7;
@@ -25,7 +30,13 @@
   /* Banner Informativo (Unificação Semanal) */
   --info-bg: #EFF6FF;
   --info-border: #1E40AF;
+  --info-subtle-border: #BFDBFE;
   --info-text: #1E3A8A;
+
+  /* Toasts */
+  --toast-success-bg: #F6FEF9;
+  --toast-error-bg: #FEF6F6;
+  --toast-warning-bg: #FFFDF2;
 
   /* Sombras e Raios */
   --radius-sm: 8px;
@@ -33,6 +44,53 @@
   --radius-lg: 16px;
   --shadow-sm: 0 2px 8px rgba(44, 34, 38, 0.05);
   --shadow-md: 0 10px 30px rgba(44, 34, 38, 0.08);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Cores Base — Salão Boutique Noturno */
+  --bg-page: #161214;
+  --bg-surface: #211B1E;
+  --border-subtle: #362C31;
+  --primary: #C96487;
+  --primary-hover: #DF7B9D;
+  --accent-soft: #332029;
+  --accent-soft-hover: #452A36;
+  --accent-gold: #D9AE82;
+  --text-main: #F5EFF2;
+  --text-muted: #B5A4AB;
+  --card-selected-bg: #2B1F25;
+  --danger-border: #6B2730;
+  --btn-success-bg: #15803D;
+  --btn-success-hover: #16A34A;
+
+  /* Cores Semânticas para Status */
+  --status-pending-bg: #3B2E14;
+  --status-pending-text: #FCD34D;
+  --status-confirmed-bg: #17253B;
+  --status-confirmed-text: #93C5FD;
+  --status-inprogress-bg: #281E3E;
+  --status-inprogress-text: #C4B5FD;
+  --status-completed-bg: #143323;
+  --status-completed-text: #86EFAC;
+  --status-cancelled-bg: #3B1A1E;
+  --status-cancelled-text: #FCA5A5;
+
+  /* Banner Informativo (Unificação Semanal) */
+  --info-bg: #172438;
+  --info-border: #60A5FA;
+  --info-subtle-border: #243B5E;
+  --info-text: #DBEAFE;
+
+  /* Toasts */
+  --toast-success-bg: #143323;
+  --toast-error-bg: #3B1A1E;
+  --toast-warning-bg: #3B2E14;
+
+  /* Sombras com maior profundidade no escuro */
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.30);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 
 *,
@@ -116,6 +174,17 @@ h1, h2, h3, h4, p {
 .brand-subtitle {
   font-size: 0.82rem;
   color: var(--text-muted);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.theme-toggle-btn {
+  white-space: nowrap;
 }
 
 .user-bar {
@@ -228,7 +297,7 @@ h1, h2, h3, h4, p {
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background: #ebd3dc;
+  background: var(--accent-soft-hover);
 }
 
 .btn-outline {
@@ -245,7 +314,7 @@ h1, h2, h3, h4, p {
 .btn-danger-outline {
   background: var(--bg-surface);
   color: var(--status-cancelled-text);
-  border-color: #fecaca;
+  border-color: var(--danger-border);
 }
 
 .btn-danger-outline:hover:not(:disabled) {
@@ -253,12 +322,12 @@ h1, h2, h3, h4, p {
 }
 
 .btn-success {
-  background: var(--status-completed-text);
+  background: var(--btn-success-bg);
   color: #FFFFFF;
 }
 
 .btn-success:hover:not(:disabled) {
-  background: #14532d;
+  background: var(--btn-success-hover);
 }
 
 .btn-sm {
@@ -496,8 +565,8 @@ h1, h2, h3, h4, p {
 
 .treatment-card.selected {
   border-color: var(--primary);
-  background: #FFF9FB;
-  box-shadow: 0 0 0 2px rgba(157, 68, 99, 0.18);
+  background: var(--card-selected-bg);
+  box-shadow: 0 0 0 2px rgba(157, 68, 99, 0.22);
 }
 
 .treatment-card.inactive {
@@ -583,8 +652,8 @@ h1, h2, h3, h4, p {
 
 .info-banner {
   background: var(--info-bg);
-  border: 1px solid #BFDBFE;
-  border-left: 4px solid var(--primary);
+  border: 1px solid var(--info-subtle-border);
+  border-left: 4px solid var(--info-border);
   border-radius: var(--radius-sm);
   padding: 12px 14px;
   display: flex;
@@ -1092,19 +1161,19 @@ h1, h2, h3, h4, p {
 
 .toast.toast-success {
   border-left-color: var(--status-completed-text);
-  background: #F6FEF9;
+  background: var(--toast-success-bg);
   color: var(--status-completed-text);
 }
 
 .toast.toast-error {
   border-left-color: var(--status-cancelled-text);
-  background: #FEF6F6;
+  background: var(--toast-error-bg);
   color: var(--status-cancelled-text);
 }
 
 .toast.toast-warning {
   border-left-color: var(--status-pending-text);
-  background: #FFFDF2;
+  background: var(--toast-warning-bg);
   color: var(--status-pending-text);
 }
 
@@ -1234,6 +1303,7 @@ h1, h2, h3, h4, p {
     align-items: flex-start;
   }
 
+  .topbar-actions,
   .user-bar {
     width: 100%;
     justify-content: space-between;

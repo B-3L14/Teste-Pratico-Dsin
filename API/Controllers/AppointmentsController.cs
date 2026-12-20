@@ -1,9 +1,9 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Teste_Pratico.DTOs.Appointments;
-using Teste_Pratico.Enums;
-using Teste_Pratico.Interfaces.IServices;
+using Teste_Pratico.Application.DTOs.Appointments;
+using Teste_Pratico.Application.Interfaces.IServices;
+using Teste_Pratico.Domain.Enums;
 
 namespace Teste_Pratico.API.Controllers;
 

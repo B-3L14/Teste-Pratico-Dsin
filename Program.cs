@@ -5,12 +5,12 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Teste_Pratico.API.Middleware;
+using Teste_Pratico.Application.Interfaces.IServices;
 using Teste_Pratico.Application.Services;
 using Teste_Pratico.Domain.Entities;
 using Teste_Pratico.Domain.IRepositories;
 using Teste_Pratico.Infrastructure.Data;
 using Teste_Pratico.Infrastructure.Repositories;
-using Teste_Pratico.Interfaces.IServices;
 
 namespace Teste_Pratico
 {

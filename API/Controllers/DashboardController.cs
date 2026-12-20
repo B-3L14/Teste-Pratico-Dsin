@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Teste_Pratico.DTOs.Dashboard;
-using Teste_Pratico.Interfaces.IServices;
+using Teste_Pratico.Application.DTOs.Dashboard;
+using Teste_Pratico.Application.Interfaces.IServices;
 
 namespace Teste_Pratico.API.Controllers;
 

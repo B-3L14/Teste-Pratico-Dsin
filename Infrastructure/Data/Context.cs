@@ -1,5 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Teste_Pratico.Enums;
+using Teste_Pratico.Domain.Enums;
 
 namespace Teste_Pratico.Infrastructure.Data
 {

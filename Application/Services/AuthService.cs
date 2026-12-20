@@ -4,11 +4,11 @@ using System.Text;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
+using Teste_Pratico.Application.DTOs.Auth;
+using Teste_Pratico.Application.Interfaces.IServices;
 using Teste_Pratico.Domain.Entities;
+using Teste_Pratico.Domain.Enums;
 using Teste_Pratico.Domain.IRepositories;
-using Teste_Pratico.DTOs.Auth;
-using Teste_Pratico.Enums;
-using Teste_Pratico.Interfaces.IServices;
 
 namespace Teste_Pratico.Application.Services;
 

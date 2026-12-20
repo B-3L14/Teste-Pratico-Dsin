@@ -2,7 +2,7 @@ using Moq;
 using Teste_Pratico.Application.Services;
 using Teste_Pratico.Domain.Entities;
 using Teste_Pratico.Domain.IRepositories;
-using Teste_Pratico.DTOs.Treatments;
+using Teste_Pratico.Application.DTOs.Treatments;
 
 namespace Teste_Pratico.Tests;
 

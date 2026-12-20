@@ -4,12 +4,57 @@ import { initClientArea, loadClientBookingCatalog, loadClientHistory } from './c
 import { initAdminArea, loadAdminAppointments, loadAdminBusinessHours, loadAdminCatalog } from './admin.js';
 import { initDashboard, loadWeeklyDashboard } from './dashboard.js';
 
+const THEME_KEY = 'leila_salon_theme';
+
 const guestView = document.getElementById('guest-view');
 const clientView = document.getElementById('client-view');
 const adminView = document.getElementById('admin-view');
 const userBar = document.getElementById('user-bar');
 const userNameEl = document.getElementById('user-name');
 const userRoleBadgeEl = document.getElementById('user-role-badge');
+const themeToggleBtn = document.getElementById('btn-theme-toggle');
+
+function applyTheme(theme) {
+  const isDark = theme === 'dark';
+  if (isDark) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+  }
+
+  if (themeToggleBtn) {
+    themeToggleBtn.textContent = isDark ? 'Claro' : 'Escuro';
+    themeToggleBtn.setAttribute('aria-pressed', String(isDark));
+    themeToggleBtn.title = isDark ? 'Alternar para modo claro' : 'Alternar para modo escuro';
+  }
+}
+
+function initTheme() {
+  let savedTheme = null;
+  try {
+    savedTheme = localStorage.getItem(THEME_KEY);
+  } catch {
+    savedTheme = null;
+  }
+
+  const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches;
+  const initialTheme = savedTheme === 'dark' || savedTheme === 'light'
+    ? savedTheme
+    : (prefersDark ? 'dark' : 'light');
+
+  applyTheme(initialTheme);
+
+  themeToggleBtn?.addEventListener('click', () => {
+    const isCurrentlyDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const nextTheme = isCurrentlyDark ? 'light' : 'dark';
+    applyTheme(nextTheme);
+    try {
+      localStorage.setItem(THEME_KEY, nextTheme);
+    } catch {
+      // Ignora erro de armazenamento se localStorage estiver bloqueado
+    }
+  });
+}
 
 function showGuestView() {
   guestView.classList.remove('hidden');
@@ -85,6 +130,8 @@ function setupNavigationTabs() {
 }
 
 function bootstrap() {
+  initTheme();
+
   setUnauthorizedHandler(() => {
     showGuestView();
   });

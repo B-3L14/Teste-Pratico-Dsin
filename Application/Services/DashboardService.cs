@@ -1,7 +1,7 @@
+using Teste_Pratico.Application.DTOs.Dashboard;
+using Teste_Pratico.Application.Interfaces.IServices;
+using Teste_Pratico.Domain.Enums;
 using Teste_Pratico.Domain.IRepositories;
-using Teste_Pratico.DTOs.Dashboard;
-using Teste_Pratico.Enums;
-using Teste_Pratico.Interfaces.IServices;
 
 namespace Teste_Pratico.Application.Services;
 

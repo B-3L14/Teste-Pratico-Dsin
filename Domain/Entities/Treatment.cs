@@ -11,12 +11,7 @@ namespace Teste_Pratico.Domain.Entities
         public int Duration { get; set; }
         public bool IsActive { get; set; } = true;
 
-        [NotMapped]
-        public TimeSpan NotMappedDuration
-        {
-            get => TimeSpan.FromMinutes(Duration);
-            set => Duration = (int)value.TotalMinutes;
-        }
+        
 
 
 

@@ -4,9 +4,9 @@ using Microsoft.Extensions.Configuration;
 using Moq;
 using Teste_Pratico.Application.Services;
 using Teste_Pratico.Domain.Entities;
+using Teste_Pratico.Domain.Enums;
 using Teste_Pratico.Domain.IRepositories;
-using Teste_Pratico.DTOs.Auth;
-using Teste_Pratico.Enums;
+using Teste_Pratico.Application.DTOs.Auth;
 
 namespace Teste_Pratico.Tests;
 
